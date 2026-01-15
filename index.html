@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeasir Arafat - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00b4d8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #f1f1f1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00b4d8;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #00b4d8;
+        }
+
+        .hero-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #90e0ef;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #00b4d8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0077b6;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #00b4d8;
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #00b4d8;
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .university {
+            color: #90e0ef;
+            font-weight: 600;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 200px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #00b4d8;
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: #00b4d8;
+            margin-bottom: 15px;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: #90e0ef;
+        }
+
+        .contact-info {
+            margin-bottom: 15px;
+        }
+
+        .contact-card a {
+            color: #00b4d8;
+            text-decoration: none;
+            font-size: 1.1rem;
+            word-break: break-all;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .email-btn {
+            background: #0d8b5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .email-btn:hover {
+            background: #0a6e48;
+        }
+
+        .copy-btn {
+            background: #023e8a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #0077b6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: #aaa;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .email-btn, .copy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Yeasir Arafat</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Yeasir Arafat Choudhury</h1>
+                    <h2>Web Developer</h2>
+                    <p>I am a passionate web developer specializing in frontend technologies like JavaScript, CSS, HTML, and Angular. Currently studying at Southeast University in Dhaka, Bangladesh.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.postimg.cc/DZYLwHkJ/556645279-2416521978741624-6209090064454249099-n.jpg" alt="Yeasir Arafat" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm <strong>Yeasir Arafat Choudhury</strong>, a dedicated student and aspiring web developer.</p>
+                    <p>I am currently pursuing my studies at <span class="university">Southeast University</span> located in Dhaka, Bangladesh.</p>
+                    <p>My passion lies in creating beautiful, functional, and user-friendly websites. I enjoy turning complex problems into simple, intuitive designs.</p>
+                    <p>I am constantly learning and expanding my skill set to keep up with the latest trends in web development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup, structure, and accessibility.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>Responsive design, animations, and modern layouts.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js-square"></i>
+                    <h3>JavaScript</h3>
+                    <p>Interactive features, DOM manipulation, and logic.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-angular"></i>
+                    <h3>Angular</h3>
+                    <p>Building dynamic single-page applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-container">
+                <div class="contact-card">
+                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                    <div class="contact-info">
+                        <a href="mailto:yeasir.ch444@gmail.com" id="email">yeasir.ch444@gmail.com</a>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="email-btn" onclick="sendGmail()">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        <button class="copy-btn" onclick="copyToClipboard('yeasir.ch444@gmail.com')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-phone"></i> Phone</h3>
+                    <div class="contact-info">
+                        <a href="tel:+8801309444653" id="phone">+880 1309-444653</a>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="email-btn" onclick="callPhone()">
+                            <i class="fas fa-phone"></i> Call Now
+                        </button>
+                        <button class="copy-btn" onclick="copyToClipboard('01309444653')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <div class="contact-info">
+                        <p>Dhaka, Bangladesh</p>
+                        <p>Southeast University</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="email-btn" onclick="showLocation()">
+                            <i class="fas fa-map-marked-alt"></i> View Location
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formspree Contact Form -->
+            <div style="max-width: 600px; margin: 50px auto 0; background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px;">
+                <h3 style="text-align: center; color: #00b4d8; margin-bottom: 25px;">Send Me a Message</h3>
+                
+                <!-- Success/Error Message -->
+                <div id="formMessage" style="display: none; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 1.1rem; background: rgba(76, 175, 80, 0.1);"></div>
+                
+                <!-- Formspree Form with YOUR ID: meeeorjo -->
+                <form id="contactForm" action="https://formspree.io/f/meeeorjo" method="POST">
+                    <!-- Hidden fields -->
+                    <input type="hidden" name="_subject" value="New Message from Portfolio">
+                    <input type="hidden" name="_replyto" value="yeasir.ch444@gmail.com">
+                    
+                    <!-- Name Field -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="name" style="display: block; margin-bottom: 8px; color: #90e0ef;">Your Name *</label>
+                        <input type="text" id="name" name="name" required 
+                               style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #00b4d8; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem;">
+                    </div>
+                    
+                    <!-- Email Field -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="email" style="display: block; margin-bottom: 8px; color: #90e0ef;">Your Email *</label>
+                        <input type="email" id="email" name="email" required 
+                               style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #00b4d8; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem;">
+                    </div>
+                    
+                    <!-- Subject Field -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="subject" style="display: block; margin-bottom: 8px; color: #90e0ef;">Subject</label>
+                        <input type="text" id="subject" name="subject" 
+                               style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #00b4d8; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem;">
+                    </div>
+                    
+                    <!-- Message Field -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="message" style="display: block; margin-bottom: 8px; color: #90e0ef;">Your Message *</label>
+                        <textarea id="message" name="message" required rows="5"
+                                  style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #00b4d8; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 15px; color: #90e0ef; font-size: 0.9rem;">
+                    Message will be sent to yeasir.ch444@gmail.com
+                </p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 40px; font-size: 1.2rem;">
+                You can also directly email me by clicking "Send Message" button above!
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Yeasir Arafat Choudhury. All Rights Reserved.</p>
+            <p>Portfolio | Web Developer</p>
+        </div>
+    </footer>
+
+    <script>
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard: ' + text);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Open Gmail compose window directly
+        function sendGmail() {
+            window.open('https://mail.google.com/mail/?view=cm&fs=1&to=yeasir.ch444@gmail.com', '_blank');
+        }
+
+        // Make phone call
+        function callPhone() {
+            window.open('tel:+8801309444653');
+        }
+
+        // Show location
+        function showLocation() {
+            window.open('https://www.google.com/maps/place/Southeast+University/@23.7465,90.3985,15z', '_blank');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Formspree AJAX Form Submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            const messageDiv = document.getElementById('formMessage');
+            
+            // Show loading
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Hide previous messages
+            messageDiv.style.display = 'none';
+            
+            try {
+                const formData = new FormData(form);
+                
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Success
+                    messageDiv.innerHTML = '<i class="fas fa-check-circle"></i> ✅ Message sent successfully! I will reply to you soon.';
+                    messageDiv.style.background = 'rgba(76, 175, 80, 0.2)';
+                    messageDiv.style.color = '#4CAF50';
+                    messageDiv.style.display = 'block';
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        messageDiv.style.display = 'none';
+                    }, 5000);
+                } else {
+                    // Error
+                    messageDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ❌ Failed to send message. Please try again.';
+                    messageDiv.style.background = 'rgba(244, 67, 54, 0.2)';
+                    messageDiv.style.color = '#f44336';
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                messageDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ❌ Network error. Please check your internet connection.';
+                messageDiv.style.background = 'rgba(244, 67, 54, 0.2)';
+                messageDiv.style.color = '#f44336';
+                messageDiv.style.display = 'block';
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Make email clickable to open Gmail
+        const emailLink = document.querySelector('a[href^="mailto:"]');
+        if (emailLink) {
+            emailLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                sendGmail();
+            });
+        }
+    </script>
+</body>
+</html>
